@@ -1,0 +1,32 @@
+<div style="font-family: 'Segoe UI', Roboto, sans-serif; color: #333; padding: 20px;">
+  <h2 style="font-size: 22px;">⚠️ Time Tracker Report Failed</h2>
+  <p style="font-size: 16px;">
+    Oops! Something went wrong while generating your time tracker report. 🛠️
+  </p>
+
+  <div style="background-color: #fef2f2; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #fca5a5;">
+    <p style="margin: 5px 0;"><strong>📊 Projects/Clients:</strong></p>
+    <div style="margin-left: 20px; white-space: pre-line; font-family: monospace; background-color: #fff; padding: 10px; border-radius: 4px;">{project_client_info}</div>
+    <p style="margin: 5px 0;"><strong>📅 Timestamp:</strong> {timestamp}</p>
+  </div>
+
+  <div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin: 20px 0;">
+    <p style="font-size: 16px; font-weight: bold; margin-bottom: 10px;">📝 Log Preview:</p>
+    <pre style="background: #111827; color: #f9fafb; font-size: 13px; padding: 12px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; max-height: 300px;">
+{log_preview}
+    </pre>
+  </div>
+
+  <p style="font-size: 16px;">
+    For internal debugging, staff can view the full run details here:
+    <a href="{prefect_flow_run_url}" style="color: #2563eb; text-decoration: underline;">
+      Open Prefect Flow Run ↗
+    </a>
+  </p>
+
+
+  <p style="font-size: 14px; color: #666; margin-top: 30px;">
+    🙏 Thanks for your patience,<br>
+    Powered by <strong>Omakase</strong> 🌸 
+  </p>
+</div>

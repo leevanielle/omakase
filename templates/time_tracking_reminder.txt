@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html dir="ltr" lang="en" style="font-family: 'Manrope', sans-serif;"><head><link rel="preload" as="image" href="{static_url}/email_templates/logo.png"><link rel="preload" as="image" href="{static_url}/email_templates/app_mobile.png"><link rel="preload" as="image" href="{static_url}/email_templates/Linkedin.png"><link rel="preload" as="image" href="{static_url}/email_templates/spotify.png"><link rel="preload" as="image" href="{static_url}/email_templates/youtube.png"><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><meta name="x-apple-disable-message-reformatting"><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><meta name="x-apple-disable-message-reformatting"><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"><meta name="x-apple-disable-message-reformatting"><style>
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 400;
+      mso-font-alt: 'sans-serif';
+      src: url(https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap) format('truetype');}
+    </style><style>
+    @media screen and (min-width: 600px) {
+      .footer-mobile {
+        display: none;
+      }
+    }
+    @media screen and (max-width: 600px) {
+      .footer-desktop {
+        display: none;
+      }
+    }
+    @media screen and (min-width: 600px) {
+      #columnsBlock-ea3eed1a-31a5-48f6-bf73-d6a62e36a948-mobile {
+        display: none;
+      }
+    
+      #headerBlock-f1b221e2-e69a-4d95-9f3f-f93c44657d67-mobile {
+        display: none;
+      }
+    
+      #columnsBlock-b8a9e6e3-3811-4223-86f0-c80a390d0a3e-mobile {
+        display: none;
+      }
+    
+      #imgBlock-bec49cfc-a45b-4f8f-a516-b9b8e7f27bea {
+        display: none;
+      }
+    
+      #imgBlock-bec49cfc-a45b-4f8f-a516-b9b8e7f27bea-mobile {
+        display: none;
+      }
+    
+      #footerBlock-5d8ec431-fa4e-404b-847a-44d4084a9630-mobile {
+        display: none;
+      }
+    
+      #mantineRichBlock-a8350535-09f4-43f1-b2e3-bcb1968f1ef7-mobile {
+        display: none;
+      }
+    
+      #textBlock-4b1924b4-a553-4d74-a5cb-bd2129dcda94-mobile {
+        display: none;
+      }
+    
+      #columnsBlock-df34dab4-8187-4d71-a080-3724fa760126-mobile {
+        display: none;
+      }
+    
+      #mantineRichBlock-d51f57e6-fcd6-4d2b-b22c-beb0440f3274-mobile {
+        display: none;
+      }
+    
+      #textBlock-ca282322-7f52-4949-b06b-67b62c52696d-mobile {
+        display: none;
+      }
+    
+      #textBlock-a9efe8e1-62c1-44d7-ae03-028bdeb62636-mobile {
+        display: none;
+      }
+    
+      #singleButtonBlock-5f32cf26-bdfa-4ad8-b0a2-d849f411736e-mobile {
+        display: none;
+      }
+    }
+    @media screen and (max-width: 600px) {
+      #columnsBlock-ea3eed1a-31a5-48f6-bf73-d6a62e36a948 {
+        padding: 12px 18px !important;
+      }
+    
+      #columnsBlock-b8a9e6e3-3811-4223-86f0-c80a390d0a3e {
+        padding: 32px 0px !important;
+      }
+    
+      #imgBlock-bec49cfc-a45b-4f8f-a516-b9b8e7f27bea {
+        display: none;
+      }
+    
+      #columnsBlock-df34dab4-8187-4d71-a080-3724fa760126 {
+        padding: 24px;
+      }
+    }
+    </style>
+</head>
+<body style="font-family: 'Manrope', sans-serif; background: #FAFAFA;"><div style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" id="columnsBlock-ea3eed1a-31a5-48f6-bf73-d6a62e36a948" style="font-family: 'Manrope', sans-serif; max-width: 695px; padding: 8px 24px; background-color: #fafafa;" bgcolor="#fafafa"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; table-layout: auto;"><tbody style="font-family: 'Manrope', sans-serif; width: 100%;"><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding-right: 0; width: 100%;" width="100%"><div style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; max-width: 100%; border-bottom: 1px solid #E5E5E5; padding: 0 0 12px 0;"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; table-layout: fixed;"><tbody style="font-family: 'Manrope', sans-serif; width: 100%;"><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif;"><a href="{home_url}" style="font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; text-decoration: none; color: #067df7; text-decoration-line: none;" target="_blank"><img alt="Email logo" height="42px" src="{static_url}/email_templates/logo.png" style="font-family: 'Manrope', sans-serif; display: block; outline: none; border: none; text-decoration: none;"></a></td></tr></tbody></table></td></tr></tbody></table><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" id="columnsBlock-b8a9e6e3-3811-4223-86f0-c80a390d0a3e" style="font-family: 'Manrope', sans-serif; max-width: 100%; padding: 24px 0px; margin-inline-start: auto; margin-inline-end: 0;"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; table-layout: auto;"><tbody style="font-family: 'Manrope', sans-serif; width: 100%;"><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding-right: 0; width: 100%;" width="100%"><div style="font-family: 'Manrope', sans-serif;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 700; color: #3B3C3B;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><div style="font-family: 'Manrope', sans-serif; text-align: center;">🕐 Time Tracker Reminder</div></td></tr></table><div style="font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 1.2; margin: 16px 0; text-align: center;">Your weekly check-in</div><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" id="columnsBlock-df34dab4-8187-4d71-a080-3724fa760126" style="font-family: 'Manrope', sans-serif; max-width: 100%; background-color: #ffff; padding: 24px; margin: 24px 0; border: 0.5px solid #E5E5E5; border-radius: 8px;" bgcolor="#ffff"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; table-layout: auto;"><tbody style="font-family: 'Manrope', sans-serif; width: 100%;"><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding-right: 0; width: 100%;" width="100%"><div style="font-family: 'Manrope', sans-serif;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: 'Manrope', sans-serif; color: #3B3C3B; font-size: 16px; font-weight: 500;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><div style="font-family: 'Manrope', sans-serif;"><b style="font-family: 'Manrope', sans-serif; color: #3B3C3B; font-size: 16px; font-weight: 700;">Hi {first_name}! 👋</b></div></td></tr></table><div style="font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 24px; margin: 16px 0;">We hope you&#x27;re having a great week! This is a friendly reminder to track your time on the projects you&#x27;ve been working on.</div><div style="font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 24px; margin: 16px 0;">Logging your time makes sure you get paid correctly, keeps all your work data in one secure place, and creates a verified record of your experience.  </div><div style="font-family: 'Manrope', sans-serif; margin: 24px 0;"><div style="font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 600; color: #3B3C3B; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #E5E5E5;">📋 Your Active Projects</div>{projects_list}</div><div style="font-family: 'Manrope', sans-serif; font-size: 13px; line-height: 20px; margin: 16px 0; padding: 12px; background-color: #f8f9fa; border-radius: 6px; color: #64748b; text-align: center;">💡 Already tracked your time this week? Feel free to ignore this reminder!</div><table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="font-family: 'Manrope', sans-serif; max-width: 100%;"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td align="center" style="font-family: 'Manrope', sans-serif; text-align: center;"><a href="{app_url}/time-tracker?source=weekly-reminder-email" style="font-family: 'Manrope', sans-serif; line-height: 1; text-decoration: none; display: flex; max-width: 100%; mso-padding-alt: 0px; border-width: 1px; border-style: solid; border-color: rgb(229,231,235); padding-left: 40px; padding-right: 40px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; transition: 0.3s; cursor: pointer; outline: none; align-items: center; justify-content: center; background: #D92A65; border: none; border-radius: 12px; color: #3B3C3B; font-weight: 600; padding: 12px 40px 12px 40px; width: 100%; box-sizing: border-box; text-align: center; background-color: #F4F4F4;" target="_blank"><span style="font-family: 'Manrope', sans-serif; width: 100%; white-space: nowrap;"><!--[if mso]><i style="mso-font-width:500%;mso-text-raise:18" hidden>&#8202;&#8202;&#8202;&#8202;</i><![endif]--></span><span style="font-family: 'Manrope', sans-serif; width: 100%; white-space: nowrap; max-width: 100%; display: inline-block; line-height: 120%; mso-padding-alt: 0px; mso-text-raise: 9px;">Track my time</span><span style="font-family: 'Manrope', sans-serif; width: 100%; white-space: nowrap;"><!--[if mso]><i style="mso-font-width:500%" hidden>&#8202;&#8202;&#8202;&#8202;&#8203;</i><![endif]--></span></a></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table><table style="font-family: 'Manrope', sans-serif; max-width: 100%; width: 100%;" id="imgBlock-bec49cfc-a45b-4f8f-a516-b9b8e7f27bea" width="100%"><tr style="font-family: 'Manrope', sans-serif;"><td align="center" style="font-family: 'Manrope', sans-serif;"><img alt="It&#x27; images" height="303" src="{static_url}/email_templates/app_mobile.png" style="font-family: 'Manrope', sans-serif; display: block; outline: none; border: none; text-decoration: none; max-width: 100%;" width="303"></td></tr></table><table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; text-align: center; padding-top: 26px; max-width: 100%;"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif;"><td style="font-family: 'Manrope', sans-serif;"><table style="font-family: 'Manrope', sans-serif; width: 100%;" width="100%"><tbody style="font-family: 'Manrope', sans-serif;"><tr style="font-family: 'Manrope', sans-serif; padding-bottom: 26px;"><td align="center" style="font-family: 'Manrope', sans-serif;"><table align="center" width="56" border="0" cellpadding="0" cellspacing="0" role="presentation" style="font-family: 'Manrope', sans-serif; display: table-cell; height: 44px; width: 56px; vertical-align: bottom;" height="44" valign="bottom"><tbody style="font-family: 'Manrope', sans-serif; width: 100%;"><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding: 8px;"><a href="{linkedin_url}" style="font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; text-decoration: none; color: #067df7; text-decoration-line: none;" target="_blank"><img src="{static_url}/email_templates/Linkedin.png" style="font-family: 'Manrope', sans-serif; display: block; outline: none; border: none; text-decoration: none;"></a></td><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding: 8px;"><a href="https://open.spotify.com/show/6MfNe6qAMChNa5scyORxJT?si=a6a12ec1126d472c" style="font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; text-decoration: none; color: #067df7; text-decoration-line: none;" target="_blank"><img src="{static_url}/email_templates/spotify.png" style="font-family: 'Manrope', sans-serif; display: block; outline: none; border: none; text-decoration: none;"></a></td><td data-id="__react-email-column" style="font-family: 'Manrope', sans-serif; padding: 8px;"><a href="{youtube_url}" style="font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; text-decoration: none; color: #067df7; text-decoration-line: none;" target="_blank"><img src="{static_url}/email_templates/youtube.png" style="font-family: 'Manrope', sans-serif; display: block; outline: none; border: none; text-decoration: none;"></a></td></tr></tbody></table></td></tr><tr style="font-family: 'Manrope', sans-serif; width: 100%;"><td align="center" style="font-family: 'Manrope', sans-serif;"><div style="font-family: 'Manrope', sans-serif; font-size: 12px; line-height: normal; margin: 8px 0 24px 0; font-weight: 500; color: #767776;">Powered by Omakase</div><div style="font-family: 'Manrope', sans-serif; font-size: 12px; line-height: normal; margin: 0 0 8px 0; font-weight: 500; color: #767776;">8 The Green. #5832. Dover, DE 19901, US</div><div style="font-family: 'Manrope', sans-serif; font-size: 12px; line-height: normal; margin: 0; font-weight: 500; color: #767776;">© 2025 - All Rights Reserved</div></td></tr><tr style="font-family: 'Manrope', sans-serif;"><td align="center" style="font-family: 'Manrope', sans-serif;"><a href="mailto:{support_email}" rel=" noopener noreferrer" style="line-height: 1.5; text-decoration: none; color: #0070E3; text-decoration-line: none; letter-spacing: -0.36px; font-weight: 400; font-size: 12px; font-family: Manrope, sans-serif; white-space: nowrap;" target="_blank">{support_email}</a></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></div></body></html>

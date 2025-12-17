@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Time Tracker Import Error</title>
+  <style>
+    body {{ font-family: Arial, sans-serif; background: #fff5f5; color: #222; margin: 0; padding: 20px; }}
+    .container {{ max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #f8d7da; padding: 32px; border: 2px solid #e74c3c; }}
+    .header {{ text-align: center; margin-bottom: 24px; }}
+    .header h2 {{ color: #e74c3c; margin-bottom: 8px; }}
+    .error-icon {{ font-size: 48px; color: #e74c3c; margin-bottom: 16px; }}
+    .summary-table {{ width: 100%; border-collapse: collapse; margin: 24px 0; }}
+    .summary-table th, .summary-table td {{ border: 1px solid #f5c6cb; padding: 12px; text-align: left; }}
+    .summary-table th {{ background: #f8d7da; font-weight: bold; }}
+    .footer {{ color: #888; font-size: 13px; text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid #f5c6cb; }}
+    .highlight {{ background: #fbe9e7; padding: 16px; border-radius: 4px; margin: 16px 0; }}
+    .stats-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }}
+    .stat-box {{ background: #f8d7da; padding: 16px; border-radius: 4px; text-align: center; }}
+    .stat-number {{ font-size: 24px; font-weight: bold; color: #e74c3c; }}
+    .stat-label {{ font-size: 12px; color: #666; margin-top: 4px; }}
+    .error-message {{ color: #e74c3c; font-weight: bold; font-size: 1.1em; margin: 20px 0; text-align: center; }}
+    .cta {{ text-align: center; margin: 24px 0; }}
+    .cta a {{ display: inline-block; background: #e74c3c; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background 0.2s; }}
+    .cta a:hover {{ background: #c0392b; }}
+    .original-csv-link {{ text-align: center; margin: 16px 0; }}
+    .original-csv-link a {{ color: #1565c0; text-decoration: underline; font-weight: bold; }}
+    .prefect-link {{ text-align: center; margin: 16px 0; font-size: 13px; color: #888; }}
+    .prefect-link a {{ color: #2e7d32; text-decoration: underline; font-weight: bold; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="error-icon">❌</div>
+      <h2>Time Tracker Import Failed</h2>
+      <p>There were issues processing your CSV file. Some or all rows could not be imported. The original CSV you uploaded is attached.</p>
+    </div>
+
+    <div class="highlight">
+      <strong>Project:</strong> {project_name}<br>
+      <strong>Client:</strong> {client_name}<br>
+      <strong>Imported by:</strong> {user_name}<br>
+      <strong>Timestamp:</strong> {timestamp}
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">{successful_rows}</div>
+        <div class="stat-label">Successful Time Entries Created</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">{failed_rows}</div>
+        <div class="stat-label">Failed Time Entries</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">{total_hours}h</div>
+        <div class="stat-label">Total Tracked Hours</div>
+      </div>
+    </div>
+
+    <div class="error-message">
+      Please review the attached log file and Yuko suggestion for details on the errors.<br>
+    </div>
+
+    <div class="llm-suggestion" style="background:#fffbe6; border-left:4px solid #f1c40f; padding:16px; margin:24px 0;">
+      <strong>🌸 Suggested Solution from Yuko:</strong>
+      <div>{llm_suggestion}</div>
+    </div>
+
+    <div class="log-box" style="background:#222; color:#fff; font-family:monospace; padding:16px; border-radius:6px; margin:24px 0; overflow-x:auto; font-size:13px; max-height:400px;">
+      <strong>Logs</strong>
+      <pre style="background:none; color:inherit; margin:0; padding:0;">{log_file_preview}</pre>
+    </div>
+
+    <div class="prefect-link" style="margin: 24px 0 16px 0; padding: 12px; background: #f1f8e9; border-radius: 6px; border: 1px solid #c8e6c9;">
+      <strong>For Support Team:</strong><br>
+      <a href="{prefect_run}" target="_blank">View this run in Prefect (for troubleshooting and support)</a><br>
+      <span style="font-size:11px; color:#388e3c;">This link is for the support team to help you resolve your issue.</span>
+    </div>
+
+    <div class="original-csv-link">
+      <a href="{original_csv_url}">⬇️ Download Original Uploaded CSV</a>
+    </div>
+
+    <div class="footer">
+      <p>This is an automated message from Yuko.</p>
+    </div>
+  </div>
+</body>
+</html>

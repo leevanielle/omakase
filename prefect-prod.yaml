@@ -1,0 +1,258 @@
+version: 3.0
+name: omakase-prod
+prefect-version: '>=3.2.7'
+
+pull:
+- prefect.deployments.steps.git_clone:
+    id: clone-step
+    repository: <your repo>
+    branch: prod
+    credentials: '{{ prefect.blocks.github-credentials.github-auth }}'
+- prefect.deployments.steps.run_shell_script:
+    directory: '{{ clone-step.directory }}'
+    script: uv sync --no-editable --no-dev
+
+definitions:
+  work-pools:
+    omakase-prod: &omakase-prod
+      name: omakase-prod
+      work_queue_name: default
+      job_variables:
+        env:
+          CURRENT_ENV: omakase_prod
+
+deployments:
+- name: smoke_test_prod
+  entrypoint: flows.smoke_test:smoke_test
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Smoke test flow for production environment
+  version:
+  tags: []
+  schedules:
+  - cron: 5 * * * *
+    timezone: UTC
+    day_or: true
+    active: true
+- name: notification_summarizer_prod
+  entrypoint: flows.notification_summarizer:notification_summarizer
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Groups, summarizes, saves, and sends notifications
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+
+- name: save_ltmem_prod
+  entrypoint: flows.save_ltmem:save_ltmem
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Save long-term memory flow
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+
+- name: user_resync_prod
+  entrypoint: flows.user_resync:user_resync
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: User resync flow
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+- name: v2_tasks_to_v1_tasks_prod
+  entrypoint: flows.v2_tasks_to_v1_tasks:v2_tasks_to_v1_tasks
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: V2 tasks to V1 tasks conversion flow
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+- name: sync_project_updates_prod
+  entrypoint: flows.sync_project_updates:sync_project_updates
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Sync project updates flow
+  version:
+  tags: []
+  schedules: []
+
+- name: last_message_trigger_prod
+  entrypoint: flows.last_message_trigger:last_message_trigger
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Last message trigger flow
+  version:
+  tags: []
+  schedules: []
+
+- name: time_trackers_import_prod
+  entrypoint: flows.time_trackers_import:time_trackers_import
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Time trackers import flow
+  version:
+  tags: []
+  schedules: []
+
+- name: time_trackers_export_prod
+  entrypoint: flows.time_trackers_export:time_trackers_export
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Time trackers export flow
+  version:
+  tags: []
+  schedules: []
+
+- name: yuko_monthly_metrics_prod
+  entrypoint: flows.yuko_monthly_metrics:yuko_monthly_metrics
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Yuko monthly metrics flow
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 1 * *
+    timezone: UTC
+    day_or: true
+    active: true
+- name: yuko_reply_to_channel_prod
+  entrypoint: flows.yuko_reply_to_channel:yuko_reply_to_channel
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Yuko reply to channel flow
+  version:
+  tags: []
+  schedules: []
+
+- name: consultant_metrics_prod
+  entrypoint: flows.consultant_metrics:consultant_metrics
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Consultant Metrics flow
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 1 * *
+    timezone: UTC
+    day_or: true
+    active: true
+
+- name: activity_metrics_prod
+  entrypoint: flows.activity_metrics:activity_metrics
+  work_pool:
+    name: omakase-prod
+    work_queue_name: default
+    job_variables:
+      env:
+        CURRENT_ENV: omakase_prod
+  parameters: {}
+  concurrency_limit:
+  description: Activity Metrics flow for production environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+- name: tasks_export_prod
+  entrypoint: flows.tasks_export:tasks_export
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Tasks Export flow for production environment
+  version:
+  tags: []
+  schedules: []
+
+- name: sync_projects_networks_prod
+  entrypoint: flows.sync_projects_networks:sync_projects_networks
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Sync projects networks flow for production environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+    
+- name: sync_tags_networks_prod
+  entrypoint: flows.sync_tags_networks:sync_tags_networks
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Sync tags networks flow for production environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+
+- name: send_email_notification_prod
+  entrypoint: flows.send_email_notification:send_email_notification
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Send email notification flow for production environment
+  version:
+  tags: []
+  schedules: []
+
+- name: time_tracking_reminder_prod
+  entrypoint: flows.time_tracking_reminder:time_tracking_reminder
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: Weekly time tracking reminder emails (production)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 14 * * 5
+    timezone: UTC
+    active: true
+- name: posthog_to_notion_prod
+  entrypoint: flows.posthog_to_notion:posthog_to_notion
+  work_pool: *omakase-prod
+  parameters: {}
+  concurrency_limit:
+  description: PostHog weekly metrics to Notion
+  version:
+  tags: []
+  schedules: 
+  - cron: 0 0 * * 1
+    timezone: UTC
+    active: true

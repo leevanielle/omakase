@@ -1,0 +1,236 @@
+version: 3.0
+name: omakase-alpha
+prefect-version: '>=3.2.7'
+
+pull:
+- prefect.deployments.steps.git_clone:
+    id: clone-step
+    repository: <your_repo>
+    branch: alpha
+    credentials: '{{ prefect.blocks.github-credentials.github-auth }}'
+- prefect.deployments.steps.run_shell_script:
+    directory: '{{ clone-step.directory }}'
+    script: uv sync --no-editable --no-dev
+
+definitions:
+  work-pools:
+    omakase-alpha: &omakase-alpha
+      name: omakase-alpha-modal
+      work_queue_name: default
+      job_variables:
+        env:
+          CURRENT_ENV: omakase_alpha
+
+deployments:
+- name: smoke_test_alpha
+  entrypoint: flows.smoke_test:smoke_test
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Smoke test flow for alpha environment
+  version:
+  tags: []
+  schedules:
+  - cron: '*/30 * * * *'
+    timezone: UTC
+    active: true
+
+- name: notification_summarizer_alpha
+  entrypoint: flows.notification_summarizer:notification_summarizer
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Groups, summarizes, saves, and sends notifications (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: save_ltmem_alpha
+  entrypoint: flows.save_ltmem:save_ltmem
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Save long-term memory flow (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: user_resync_alpha
+  entrypoint: flows.user_resync:user_resync
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: User resync flow (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: v2_tasks_to_v1_tasks_alpha
+  entrypoint: flows.v2_tasks_to_v1_tasks:v2_tasks_to_v1_tasks
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: V2 tasks to V1 tasks conversion flow (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: sync_project_updates_alpha
+  entrypoint: flows.sync_project_updates:sync_project_updates
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Sync project updates flow (alpha)
+  version:
+  tags: []
+  schedules: []
+
+- name: last_message_trigger_alpha
+  entrypoint: flows.last_message_trigger:last_message_trigger
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Last message trigger flow (alpha)
+  version:
+  tags: []
+  schedules: []
+
+- name: time_trackers_import_alpha
+  entrypoint: flows.time_trackers_import:time_trackers_import
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Time trackers import flow (alpha)
+  version:
+  tags: []
+  schedules: []
+
+- name: time_trackers_export_alpha
+  entrypoint: flows.time_trackers_export:time_trackers_export
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Time trackers export flow (alpha)
+  version:
+  tags: []
+  schedules: []
+
+- name: yuko_monthly_metrics_alpha
+  entrypoint: flows.yuko_monthly_metrics:yuko_monthly_metrics
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Yuko monthly metrics flow (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 1 * *
+    timezone: UTC
+    active: true
+
+- name: yuko_reply_to_channel_alpha
+  entrypoint: flows.yuko_reply_to_channel:yuko_reply_to_channel
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Yuko reply to channel flow (alpha)
+  version:
+  tags: []
+  schedules: []
+
+- name: activity_metrics_alpha
+  entrypoint: flows.activity_metrics:activity_metrics
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Activity Metrics flow for alpha environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: tasks_export_alpha
+  entrypoint: flows.tasks_export:tasks_export
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Tasks Export flow for alpha environment
+  version:
+  tags: []
+  schedules: []
+
+- name: sync_projects_networks_alpha
+  entrypoint: flows.sync_projects_networks:sync_projects_networks
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Sync projects networks flow for alpha environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    active: true
+
+- name: sync_tags_networks_alpha
+  entrypoint: flows.sync_tags_networks:sync_tags_networks
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Sync tags networks flow for alpha environment
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * *
+    timezone: UTC
+    day_or: true
+    active: true
+
+- name: send_email_notification_alpha
+  entrypoint: flows.send_email_notification:send_email_notification
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Send email notification flow for alpha environment
+  version:
+  tags: []
+  schedules: []
+
+- name: time_tracking_reminder_alpha
+  entrypoint: flows.time_tracking_reminder:time_tracking_reminder
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: Weekly time tracking reminder emails (alpha)
+  version:
+  tags: []
+  schedules:
+  - cron: 0 14 * * 5
+    timezone: UTC
+    active: true
+- name: posthog_to_notion_alpha
+  entrypoint: flows.posthog_to_notion:posthog_to_notion
+  work_pool: *omakase-alpha
+  parameters: {}
+  concurrency_limit:
+  description: PostHog weekly metrics to Notion
+  version:
+  tags: []
+  schedules:
+  - cron: 0 0 * * 1
+    timezone: UTC
+    active: true

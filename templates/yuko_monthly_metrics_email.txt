@@ -1,0 +1,77 @@
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 0; background-color: #ffffff; color: #1e293b;">
+            <!-- Header -->
+            <div style="border-bottom: 2px solid #e5e7eb; padding: 20px 0; text-align: center;">
+                <h1 style="margin: 0; font-size: 24px; font-weight: 600;">Yuko AI Assistant</h1>
+                <p style="margin: 4px 0 0 0; font-size: 14px; color: #64748b;">Monthly Performance Report</p>
+            </div>
+            
+            <!-- Report Period -->
+            <div style="padding: 20px 0; text-align: center;">
+                <h2 style="margin: 0; font-size: 18px; font-weight: 500;">{month} Summary</h2>
+            </div>
+            
+            <!-- Key Metrics -->
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+                <thead>
+                    <tr style="background-color: #f9fafb; text-align: left; border-bottom: 1px solid #e5e7eb;">
+                        <th style="padding: 12px;">Metric</th>
+                        <th style="padding: 12px; text-align: right;">Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;">Monthly Active Users</td>
+                        <td style="padding: 12px; text-align: right; font-weight: 600;">{active_users}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;">Messages per User</td>
+                        <td style="padding: 12px; text-align: right; font-weight: 600;">{messages_per_user}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">Response Coverage</td>
+                        <td style="padding: 12px; text-align: right; font-weight: 600;">{response_coverage}%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- Growth Metrics -->
+            <div style="margin: 30px 0;">
+                <h3 style="font-size: 16px; font-weight: 500; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px;">Month-over-Month Growth</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px;">Users Growth</td>
+                            <td style="padding: 10px; text-align: right; font-weight: 600; color: {users_growth_color}">{users_growth:+}%</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px;">Engagement Growth</td>
+                            <td style="padding: 10px; text-align: right; font-weight: 600; color: {engagement_growth_color}">{engagement_growth:+}%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;">Coverage Growth</td>
+                            <td style="padding: 10px; text-align: right; font-weight: 600; color: {coverage_growth_color}">{coverage_growth:+}%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Historical Trends -->
+            <div style="margin: 30px 0;">
+                <h3 style="font-size: 16px; font-weight: 500; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px;">Historical Trends (Last 6 Months)</h3>
+                <div style="text-align: center; padding: 16px; background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px;">
+                    <img src="{plot_url}" alt="Yuko Historical Trends" style="max-width:100%; height:auto; border-radius: 4px;">
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div style="border-top: 1px solid #e5e7eb; text-align: center; padding: 20px 0; font-size: 12px; color: #64748b;">
+                <p style="margin: 0;">Report generated on {generated_date}</p>
+                <p style="margin: 4px 0 0 0;">Powered by Omakase Analytics</p>
+                <p style="margin: 8px 0 0 0;">
+                    <a href="{notion_report_url}"
+                       style="color: #3b82f6; text-decoration: none; font-weight: 500;">
+                        📊 View Full Report in Notion
+                    </a>
+                </p>
+            </div>
+        </div>

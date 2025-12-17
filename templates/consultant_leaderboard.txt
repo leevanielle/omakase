@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Inter", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #1e293b;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #7014E2, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .leaderboard-container {
+      backdrop-filter: blur(25px) saturate(180%);
+      -webkit-backdrop-filter: blur(25px) saturate(180%);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      border: 1px solid rgba(112, 20, 226, 0.2);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 20px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7014E2;
+      background: rgba(112, 20, 226, 0.05);
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(112, 20, 226, 0.02);
+    }
+
+    tbody tr:hover {
+      background: rgba(112, 20, 226, 0.08);
+    }
+
+    td {
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* Rank styling */
+    .rank {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .rank.🥇 { color: #ffd700; }
+    .rank.🥈 { color: #c0c0c0; }
+    .rank.🥉 { color: #cd7f32; }
+
+    .name {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .impact-score {
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(90deg, #7014E2, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .footer strong {
+      color: #7014E2;
+    }
+
+    /* Background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+    .orb.one { width: 220px; height: 220px; top: 15%; left: 10%; background: #7014E2; }
+    .orb.two { width: 300px; height: 300px; bottom: 15%; right: 10%; background: #a78bfa; }
+    .orb.three { width: 160px; height: 160px; top: 40%; right: 35%; background: #4f46e5; }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      h2 { font-size: 1rem; }
+      td, th { font-size: 0.85rem; padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>{{title}}</h1>
+      <h2>{{period_text}}</h2>
+    </div>
+
+    <div class="leaderboard-container">
+      <table>
+        <thead>
+          <tr>
+            <th>🏆 Rank</th>
+            <th>👤 {{consultant_type}}</th>
+            <th>⏱️ Hours</th>
+            <th>💬 Messages</th>
+            <th>📊 Reports</th>
+            <th>⚡ Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#consultants}}
+          <tr>
+            <td class="rank {{rank_emoji}}">{{rank_emoji}} {{rank}}</td>
+            <td class="name">{{name}}</td>
+            <td>{{time_tracked_hours}}</td>
+            <td>{{messages_sent}}</td>
+            <td>{{reports_created}}</td>
+            <td class="impact-score">{{impact_score}}</td>
+          </tr>
+          {{/consultants}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      🚀 Keep grinding! Next leaderboard drops <strong>📅 {{next_period}}</strong>. <br>
+      Who’s taking the 👑 crown next?
+    </div>
+  </div>
+</body>
+</html>

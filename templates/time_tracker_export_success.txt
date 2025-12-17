@@ -1,0 +1,22 @@
+<div style="font-family: 'Segoe UI', Roboto, sans-serif; color: #333; padding: 20px;">
+    <h2 style="font-size: 22px;">⏰ Time Tracker Report Ready!</h2>
+    <p style="font-size: 16px;">
+        Your time tracker report has been generated successfully! 📊
+    </p>
+    
+    <div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin: 20px 0;">
+        <p style="margin: 5px 0;"><strong>🏢 Organization:</strong> {org_name}</p>
+        <p style="margin: 5px 0;"><strong>📁 Project:</strong> {project_name}</p>
+        <p style="margin: 5px 0;"><strong>📊 Total Records:</strong> {record_count}</p>
+        <p style="margin: 5px 0;"><strong>📅 Timestamp:</strong> {timestamp}</p>
+    </div>
+    
+    <p style="font-size: 16px;">
+        The CSV file is attached to this email and ready for download! 📎
+    </p>
+    
+    <p style="font-size: 14px; color: #666; margin-top: 30px;">
+        🚀 Keep tracking,<br>
+        Powered by <strong>Omakase</strong> 🌸 
+    </p>
+</div>

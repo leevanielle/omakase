@@ -1,0 +1,84 @@
+"""
+<name_of_function> - Flow description here
+
+Run locally: make run-local flow=<name_of_function>
+Deploy: make deploy-single-alpha flow=<name_of_function>
+"""
+from loguru import logger
+from prefect import task
+from utils.flow_utils import flow
+from tasks.manage_envs import get_env
+
+# Get current environment (local, alpha, prod)
+CURRENT_ENV = get_env('CURRENT_ENV', 'local')
+
+
+@task(name="<name_of_function>_task", cache_policy=None)
+def <name_of_function>_task():
+    """
+    Your task logic goes here.
+
+    Tasks are the building blocks of flows. They:
+    - Can be retried on failure
+    - Are tracked in Prefect UI
+    - Can run in parallel with .submit()
+    """
+    logger.info(f"Running <name_of_function>_task in {CURRENT_ENV}")
+
+    # TODO: Add your task logic here
+    result = {"status": "success", "message": "Hello from <name_of_function>!"}
+
+    logger.info(f"Task complete: {result}")
+    return result
+
+
+@flow(name="<name_of_function>")
+def <name_of_function>():
+    """
+    Main flow for <name_of_function>.
+
+    Flows orchestrate tasks and handle:
+    - Task dependencies
+    - Error handling
+    - Logging and observability
+    """
+    logger.info(f"Starting <name_of_function> flow (env: {CURRENT_ENV})")
+
+    # Run task and get result
+    future = <name_of_function>_task.submit()
+    result = future.result()
+
+    logger.info(f"Flow complete: {result}")
+    return result
+
+
+# Entry point for local execution
+if __name__ == "__main__":
+    <name_of_function>()
+
+
+# ============================================================================
+# COMMON PATTERNS (uncomment as needed)
+# ============================================================================
+
+# --- MongoDB ---
+# from tasks.mongodb_client import MongoDBClientManager
+#
+# with MongoDBClientManager() as dbs:
+#     collection = dbs["v1"]["my_collection"]
+#     results = list(collection.find({"status": "active"}))
+
+# --- Send Email ---
+# from tasks.email_client import send_emails
+#
+# send_emails.submit(
+#     subject="Pipeline Complete",
+#     recipients=["you@example.com"],
+#     html="<h1>Success!</h1>"
+# )
+
+# --- LLM (requires OPENAI_API_KEY) ---
+# from tasks.llm import get_llm
+#
+# llm = get_llm()
+# response = llm.invoke("Summarize this text: ...")
